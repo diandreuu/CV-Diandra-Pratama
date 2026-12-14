@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diandra Pratama — Mahasiswa Bisnis Digital | Data, UI/UX &amp; Digital Marketing</title>
+<meta name="description" content="Portofolio Diandra Pratama, Mahasiswa Bisnis Digital dengan keahlian Desain UI/UX, dan Digital Marketing. Lihat proyek dan pengalaman terbaru">
+<meta name="theme-color" content="#0F172A">
+
+<!-- Open Graph (og:image memakai path relatif; ganti ke URL penuh GitHub Pages setelah deploy agar pratinjau tampil di WhatsApp/IG) -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Diandra Pratama — Mahasiswa Bisnis Digital">
+<meta property="og:description" content="Portofolio Diandra Pratama, Mahasiswa Bisnis Digital dengan keahlian Desain UI/UX, dan Digital Marketing.">
+<meta property="og:image" content="assets/foto-profil.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ===== Design tokens (ubah warna & font di sini) ===== */
+:root{
+  --primary:#0F172A; --accent:#2563EB; --accent-2:#60A5FA;
+  --bg:#F8FAFC; --surface:#FFFFFF; --text:#0F172A; --muted:#475569; --line:#E2E8F0;
+  --font-body:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --font-head:'DM Serif Display',Georgia,'Times New Roman',serif;
+  --radius:16px; --shadow:0 10px 30px -12px rgba(15,23,42,.18);
+}
+[data-theme="dark"]{
+  --bg:#0B1120; --surface:#111B30; --text:#E8EEF8; --muted:#9FB0C8; --line:#1E2B45;
+  --accent:#3B82F6; --accent-2:#93C5FD; --shadow:0 10px 30px -12px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-height:1.65;transition:background .3s,color .3s;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent-2);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+h2{font-family:var(--font-head);font-weight:400;font-size:clamp(1.8rem,4vw,2.4rem);margin-bottom:8px}
+.eyebrow{color:var(--accent);font-weight:700;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+.lead{color:var(--muted);max-width:62ch}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ===== Kontrol tema & bahasa (melayang) ===== */
+.controls{position:fixed;top:14px;right:14px;z-index:20;display:flex;gap:8px}
+.controls button{font:inherit;font-weight:600;font-size:.85rem;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);cursor:pointer;box-shadow:var(--shadow);transition:transform .2s}
+.controls button:hover{transform:translateY(-2px)}
+
+/* ===== Hero ===== */
+.hero{min-height:100vh;display:flex;align-items:center;padding:96px 0 56px;
+  background:radial-gradient(900px 500px at 85% 10%,rgba(37,99,235,.18),transparent 60%),
+             radial-gradient(700px 400px at 0% 100%,rgba(96,165,250,.12),transparent 60%)}
+.hero .wrap{display:grid;gap:40px;align-items:center;justify-items:center;text-align:center}
+.photo-frame{width:min(260px,70vw);aspect-ratio:1;border-radius:50%;padding:6px;background:linear-gradient(135deg,var(--accent),var(--accent-2) 55%,var(--primary));box-shadow:0 20px 50px -15px rgba(37,99,235,.55)}
+.photo-frame .inner{width:100%;height:100%;border-radius:50%;overflow:hidden;background:var(--surface);border:5px solid var(--bg);display:grid;place-items:center}
+.photo-frame img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.initials{font-family:var(--font-head);font-size:4rem;color:var(--accent)}
+.hero h1{font-family:var(--font-head);font-weight:400;font-size:clamp(2.2rem,6vw,3.6rem);line-height:1.1;margin:6px 0 14px}
+.hero h1 span{color:var(--accent)}
+.typing{min-height:3.4em;color:var(--muted);font-size:1.05rem;max-width:56ch;margin:0 auto 22px}
+.caret{display:inline-block;width:2px;height:1.1em;background:var(--accent);margin-left:2px;vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.meta{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{display:inline-block;padding:6px 14px;border-radius:999px;font-size:.85rem;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+@media(min-width:860px){
+  .hero .wrap{grid-template-columns:1.3fr 1fr;text-align:left;justify-items:stretch}
+  .hero .photo-frame{order:2;justify-self:center;width:320px}
+  .typing{margin-left:0}.meta{justify-content:flex-start}
+}
+
+/* ===== Kartu umum ===== */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.grid{display:grid;gap:20px}
+@media(min-width:768px){.grid.two{grid-template-columns:1fr 1fr}}
+
+/* ===== Skill ===== */
+.bar{margin-bottom:16px}
+.bar-top{display:flex;justify-content:space-between;font-size:.92rem;font-weight:600;margin-bottom:6px}
+.bar-top small{color:var(--muted);font-weight:500}
+.track{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{padding:6px 12px;border-radius:8px;font-size:.84rem;font-weight:500;background:rgba(37,99,235,.1);color:var(--accent)}
+[data-theme="dark"] .tag{background:rgba(59,130,246,.16);color:var(--accent-2)}
+h3{font-size:1.1rem;margin-bottom:14px}
+
+/* ===== Proyek ===== */
+.shot{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:top left;border-radius:12px;margin-bottom:16px;border:1px solid var(--line)}
+.project h3{font-family:var(--font-head);font-weight:400;font-size:1.4rem;margin-bottom:8px}
+.project p{color:var(--muted);font-size:.95rem;margin-bottom:12px}
+.kv{font-size:.88rem;margin-bottom:6px}.kv b{color:var(--accent)}
+.btn{display:inline-block;margin-top:10px;padding:10px 18px;border-radius:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:.9rem;transition:transform .2s,filter .2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+
+/* ===== Timeline ===== */
+.timeline{border-left:2px solid var(--line);padding-left:24px;display:grid;gap:22px}
+.tl{position:relative}
+.tl::before{content:"";position:absolute;left:-31px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--bg)}
+.tl h3{margin-bottom:2px}.tl .when{color:var(--accent);font-size:.84rem;font-weight:700;margin-bottom:8px}
+.tl ul{padding-left:18px;color:var(--muted);font-size:.94rem}.tl li{margin-bottom:4px}
+.subhead{margin:36px 0 16px;font-family:var(--font-head);font-weight:400;font-size:1.5rem}
+
+/* ===== Kontak & footer ===== */
+.contact{background:var(--primary);color:#E8EEF8;border-radius:24px;padding:48px 24px;text-align:center}
+.contact h2{color:#fff}.contact .lead{color:#9FB0C8;margin:0 auto 24px}
+.links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.links a{padding:11px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.25);text-decoration:none;font-weight:600;font-size:.92rem;transition:background .2s,transform .2s}
+.links a:hover{background:var(--accent);border-color:var(--accent);transform:translateY(-2px)}
+
+/* ===== Scroll reveal ===== */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- Kontrol tema & bahasa -->
+<div class="controls">
+  <button id="langBtn" type="button" aria-label="Ganti bahasa / Switch language">EN</button>
+  <button id="themeBtn" type="button" aria-label="Ganti tema / Toggle theme">🌙</button>
+</div>
+
+<main>
+<!-- ===== HERO ===== -->
+<header class="hero" id="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow" data-i18n="hello">Halo, saya</p>
+      <h1>Diandra <span>Pratama</span></h1>
+      <p class="sr-only" id="taglineStatic"></p>
+      <p class="typing" aria-hidden="true"><span id="typed"></span><span class="caret"></span></p>
+      <div class="meta">
+        <span class="chip">📍 Kuningan, Jawa Barat</span>
+        <span class="chip" data-i18n="status">Mahasiswa Semester 3</span>
+        <span class="chip">Universitas Kuningan · Bisnis Digital '25</span>
+      </div>
+    </div>
+    <!-- Foto profil: simpan di assets/foto-profil.jpg. Fallback inisial jika gagal dimuat -->
+    <div class="photo-frame">
+      <div class="inner">
+        <img src="assets/foto-profil.jpg" alt="Foto Diandra Pratama" width="640" height="640" loading="eager"
+             onerror="this.remove();this.parentNode.insertAdjacentHTML('beforeend','<span class=initials aria-label=\'Inisial DNR\'>DNR</span>')">
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== TENTANG ===== -->
+<section id="about"><div class="wrap reveal">
+  <p class="eyebrow" data-i18n="aboutEye">Tentang</p>
+  <h2 data-i18n="aboutTitle">Angka yang berempati</h2>
+  <p class="lead" data-i18n="aboutText"></p>
+  <h3 class="subhead" data-i18n="eduTitle">Pendidikan</h3>
+  <div class="timeline">
+    <div class="tl"><h3>Universitas Kuningan — Bisnis Digital</h3><p class="when" data-i18n="eduNow">2025 – sekarang</p></div>
+    <div class="tl"><h3>SMA Negeri 1 Kuningan — MIPA</h3><p class="when">2023 – 2025</p></div>
+  </div>
+</div></section>
+
+<!-- ===== SKILL ===== -->
+<section id="skills"><div class="wrap reveal">
+  <p class="eyebrow">Skill</p>
+  <h2 data-i18n="skillTitle">Keahlian & perangkat</h2>
+  <div class="grid two" style="margin-top:24px">
+    <div class="card"><h3>Hard Skill</h3><div id="hardBars"></div></div>
+    <div class="card">
+      <h3 data-i18n="lang">Bahasa</h3>
+      <div class="bar"><div class="bar-top"><span>Bahasa Indonesia</span><small>Native</small></div><div class="track"><div class="fill" data-w="100"></div></div></div>
+      <h3 style="margin-top:24px">Tools &amp; Teknologi</h3>
+      <div class="tags" id="toolTags"></div>
+      <h3 style="margin-top:24px">Soft Skill</h3>
+      <div class="tags" id="softTags"></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ===== PROYEK ===== -->
+<section id="projects"><div class="wrap reveal">
+  <p class="eyebrow" data-i18n="projEye">Karya</p>
+  <h2 data-i18n="projTitle">Proyek pilihan</h2>
+  <div class="grid two" style="margin-top:24px">
+    <article class="card project">
+      <img class="shot" src="assets/proyek-nutrimacro.jpg" alt="Tampilan dashboard aplikasi NutriMacro: kalori harian, protein, karbohidrat, lemak, dan jurnal sarapan" width="1200" height="676" loading="lazy">
+      <h3>Aplikasi Kalkulator Nutrisi (NutriMacro)</h3>
+      <p data-i18n="p1desc"></p>
+      <p class="kv"><b data-i18n="role">Peran:</b> UI/UX Designer &amp; Product Researcher</p>
+      <p class="kv"><b>Tools:</b> Stitch, Visual Studio Code, Claude</p>
+      <p class="kv"><b data-i18n="impact">Hasil:</b> <span data-i18n="p1impact"></span></p>
+      <a class="btn" href="https://github.com/diandreuu/diandra-Aplikasi-nutri-marco.git" target="_blank" rel="noopener">GitHub →</a>
+    </article>
+    <article class="card project">
+      <img class="shot" src="assets/proyek-financial.jpg" alt="Tampilan dashboard aplikasi Business Financial Manager: saldo, uang masuk, uang keluar, dan arus uang 6 bulan" width="1200" height="615" loading="lazy">
+      <h3>Aplikasi Business Financial</h3>
+      <p data-i18n="p2desc"></p>
+      <p class="kv"><b data-i18n="role">Peran:</b> Product Creator</p>
+      <p class="kv"><b>Tools:</b> Visual Studio Code, Claude</p>
+      <p class="kv"><b data-i18n="impact">Hasil:</b> <span data-i18n="p2impact"></span></p>
+      <a class="btn" href="https://github.com/diandreuu/DNR-Business-Financial-App.git" target="_blank" rel="noopener">GitHub →</a>
+    </article>
+  </div>
+</div></section>
+
+<!-- ===== PENGALAMAN ===== -->
+<section id="experience"><div class="wrap reveal">
+  <p class="eyebrow" data-i18n="expEye">Perjalanan</p>
+  <h2 data-i18n="expTitle">Pengalaman organisasi</h2>
+  <div class="timeline" style="margin-top:24px">
+    <div class="tl">
+      <h3>Anggota Departemen Kominfo — Himpunan Mahasiswa Bisnis Digital</h3>
+      <p class="when" data-i18n="exp2when">2 Periode</p>
+      <ul data-i18n-list="exp2"></ul>
+    </div>
+    <div class="tl">
+      <h3 data-i18n="exp1title">Anggota OSIS Sekbid 9 — OSIS</h3>
+      <p class="when" data-i18n="exp1when">1 Periode</p>
+      <ul data-i18n-list="exp1"></ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- ===== KONTAK ===== -->
+<section id="contact"><div class="wrap reveal">
+  <div class="contact">
+    <p class="eyebrow" style="color:#93C5FD" data-i18n="conEye">Kontak</p>
+    <h2 data-i18n="conTitle">Mari berkolaborasi</h2>
+    <p class="lead" data-i18n="conText"></p>
+    <nav class="links" aria-label="Kontak">
+      <a href="mailto:diandrapratama575@gmail.com">Email</a>
+      <a href="https://wa.me/6283150980385" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://www.instagram.com/diandrapratma_" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@diandreuu" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://github.com/diandreuu" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</div></section>
+</main>
+
+<script>
+/* ===== Konten dwibahasa ===== */
+const T = {
+ id:{
+  hello:"Halo, saya", status:"Mahasiswa Semester 3",
+  tagline:"Mahasiswa Bisnis Digital | Mengubah data & riset UI/UX menjadi strategi Digital Marketing terukur.",
+  aboutEye:"Tentang", aboutTitle:"Angka yang berempati",
+  aboutText:"Sebagai mahasiswa Bisnis Digital, saya menjembatani angka analitis dengan empati desain untuk menciptakan pertumbuhan bisnis yang terukur. Dengan memadukan Analisis Data, UI/UX, dan Digital Marketing, saya terbiasa membaca pola perilaku pengguna, menerjemahkannya menjadi solusi produk yang intuitif, hingga mengeksekusi kampanye pemasaran yang meningkatkan konversi. Saat ini, saya mencari kesempatan magang atau proyek kolaborasi untuk menguji dan mengembangkan strategi berbasis riset di lingkungan industri nyata.",
+  eduTitle:"Pendidikan", eduNow:"2025 – sekarang",
+  skillTitle:"Keahlian & perangkat", lang:"Bahasa",
+  projEye:"Karya", projTitle:"Proyek pilihan", role:"Peran:", impact:"Hasil:",
+  p1desc:"NutriMacro adalah web app untuk menghitung dan melacak asupan gizi harian (kalori, protein, karbohidrat, lemak). Pengguna bisa memperkirakan nilai gizi suatu makanan berdasarkan porsi (gram) secara instan, lalu mencatatnya ke jurnal harian per waktu makan (Sarapan, Siang, Malam, Camilan) dan melihat progresnya terhadap target pribadi.",
+  p1impact:"Menyusun database gizi untuk 150+ jenis makanan lokal dengan kalkulasi otomatis 4 makronutrien.",
+  p2desc:"Banyak pelaku UMKM masih mencatat keuangan di buku tulis atau spreadsheet yang berantakan. Akibatnya, pemilik usaha sulit mengetahui untung-rugi yang sebenarnya, arus kas tidak terpantau, dan hutang-piutang sering terlupa. Software akuntansi yang tersedia umumnya mahal, rumit, atau memerlukan koneksi internet dan langganan bulanan.",
+  p2impact:"Merancang aplikasi pembukuan sederhana yang mengotomatiskan rekap arus kas, laporan untung-rugi real-time, dan pengingat utang-piutang tanpa memerlukan keahlian akuntansi maupun biaya langganan.",
+  expEye:"Perjalanan", expTitle:"Pengalaman organisasi",
+  exp1title:"Anggota OSIS Sekbid 9 — OSIS", exp1when:"1 Periode", exp2when:"2 Periode",
+  exp1:["Menyebarkan informasi terkait sekolah dan mendokumentasikannya."],
+  exp2:["Menyebarkan informasi terkait Program Studi Bisnis Digital, dokumentasi, dan edit video.","Memastikan seluruh alur acara, koordinasi tim, dan materi promosi berjalan sesuai jadwal.","Merancang dan memproduksi 5 konten kampanye digital (pra-acara hingga liputan langsung) di Instagram/TikTok untuk meningkatkan awareness dan konversi pendaftaran.","Mengelola dokumentasi visual dan arsip digital seluruh rangkaian program kerja organisasi sebagai aset publikasi dan laporan pertanggungjawaban."],
+  conEye:"Kontak", conTitle:"Mari berkolaborasi",
+  conText:"Terbuka untuk magang dan proyek kolaborasi. Hubungi saya lewat kanal favorit Anda."
+ },
+ en:{
+  hello:"Hi, I'm", status:"3rd-Semester Student",
+  tagline:"Digital Business Student | Turning data & UX research into measurable Digital Marketing strategy.",
+  aboutEye:"About", aboutTitle:"Numbers with empathy",
+  aboutText:"As a Digital Business student, I bridge analytical numbers with design empathy to drive measurable business growth. Combining Data Analysis, UI/UX, and Digital Marketing, I read user behavior patterns, turn them into intuitive product solutions, and run marketing campaigns that lift conversion. I'm currently looking for an internship or collaborative project to test and grow research-based strategies in a real industry setting.",
+  eduTitle:"Education", eduNow:"2025 – present",
+  skillTitle:"Skills & toolkit", lang:"Languages",
+  projEye:"Work", projTitle:"Selected projects", role:"Role:", impact:"Outcome:",
+  p1desc:"NutriMacro is a web app for calculating and tracking daily nutrition intake (calories, protein, carbs, fat). Users can instantly estimate a food's nutrition by portion (grams), log it to a daily journal per meal (Breakfast, Lunch, Dinner, Snack), and see progress against personal targets.",
+  p1impact:"Built a nutrition database of 150+ local foods with automatic calculation of 4 macronutrients.",
+  p2desc:"Many MSME owners still track finances in notebooks or messy spreadsheets. As a result, true profit and loss is hard to see, cash flow goes unmonitored, and debts and receivables are often forgotten. Available accounting software is usually expensive, complex, or needs internet and a monthly subscription.",
+  p2impact:"Designed a simple bookkeeping app that automates cash-flow recaps, real-time profit & loss reports, and debt/receivable reminders, with no accounting expertise or subscription fee needed.",
+  expEye:"Journey", expTitle:"Organizational experience",
+  exp1title:"Member, OSIS Section 9 — OSIS (Student Council)", exp1when:"1 Term", exp2when:"2 Terms",
+  exp1:["Shared school-related information and documented it."],
+  exp2:["Shared information about the Digital Business Study Program, documentation, and video editing.","Ensured event flow, team coordination, and promotional materials ran on schedule.","Designed and produced 5 digital campaign content pieces (pre-event to live coverage) on Instagram/TikTok to raise awareness and registration conversion.","Managed visual documentation and the digital archive of all organizational programs as publication assets and accountability reports."],
+  conEye:"Contact", conTitle:"Let's collaborate",
+  conText:"Open to internships and collaborative projects. Reach me through your favorite channel."
+ }
+};
+const HARD=["Desain Poster","Photografi","Videografi","Editor Video","UI/UX & Visual Design","Web Development & Prototyping","Digital Marketing & Productivity"];
+const TOOLS=["Visual Studio Code","Figma","Excel","Python 3.11","Claude","Gemini AI","ChatGPT","Canva","Capcut","Handphone","Laptop","Kamera"];
+const SOFT=["Problem Solving","Adaptability & Fast Learning","User Empathy","Analytical Thinking","Public Speaking","Teamwork","Time Management","Communication"];
+
+/* ===== Render skill ===== */
+document.getElementById('hardBars').innerHTML=HARD.map(s=>`<div class="bar"><div class="bar-top"><span>${s}</span><small>Menengah</small></div><div class="track"><div class="fill" data-w="60"></div></div></div>`).join('');
+document.getElementById('toolTags').innerHTML=TOOLS.map(s=>`<span class="tag">${s}</span>`).join('');
+document.getElementById('softTags').innerHTML=SOFT.map(s=>`<span class="tag">${s}</span>`).join('');
+
+/* ===== Bahasa ===== */
+let lang=localStorage.getItem('lang')||'id', typeTimer;
+function setLang(l){
+  lang=l; try{localStorage.setItem('lang',l)}catch(e){}
+  document.documentElement.lang=l;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=T[l][el.dataset.i18n]});
+  document.querySelectorAll('[data-i18n-list]').forEach(el=>{el.innerHTML=T[l][el.dataset.i18nList].map(x=>`<li>${x}</li>`).join('')});
+  document.getElementById('langBtn').textContent=l==='id'?'EN':'ID';
+  document.getElementById('taglineStatic').textContent=T[l].tagline;
+  typeText(T[l].tagline);
+}
+
+/* ===== Efek typing ===== */
+function typeText(txt){
+  clearTimeout(typeTimer);
+  const el=document.getElementById('typed');
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=txt;return}
+  let i=0; el.textContent='';
+  (function tick(){ el.textContent=txt.slice(0,++i); if(i<txt.length) typeTimer=setTimeout(tick,32); })();
+}
+
+/* ===== Tema ===== */
+function setTheme(t){
+  document.documentElement.dataset.theme=t; try{localStorage.setItem('theme',t)}catch(e){}
+  document.getElementById('themeBtn').textContent=t==='dark'?'☀️':'🌙';
+}
+const saved=(()=>{try{return localStorage.getItem('theme')}catch(e){return null}})();
+setTheme(saved|| (matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));
+document.getElementById('themeBtn').onclick=()=>setTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+document.getElementById('langBtn').onclick=()=>setLang(lang==='id'?'en':'id');
+setLang(lang);
+
+/* ===== Scroll reveal + animasi progress bar ===== */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){e.target.classList.add('in');
+    e.target.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%');io.unobserve(e.target)}
+}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
